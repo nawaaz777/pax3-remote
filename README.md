@@ -13,7 +13,7 @@ Live site: https://nawaaz777.github.io/pax3-remote/
 ## What is in this repository
 
 - `main` holds the source code.
-- `gh-pages` holds the built site that GitHub Pages serves. The previous build is kept in its `v1/` folder.
+- `gh-pages` holds the built site that GitHub Pages serves. Earlier builds are kept in its `v1/` and `v2/` folders.
 
 ## Changes from the original
 
@@ -23,9 +23,10 @@ This started as a copy of the open-source project [290asd/pax3-web](https://gith
 - Four one-tap temperature presets under the slider (Low, Medium, High, Max), matching the four temperatures on the device's own button: 360, 380, 400 and 420 °F. A tap sends the same command the slider does.
 - A one-line guide under the presets.
 - A few hidden extras.
+- A demo mode: add `?demo` to the address to try the remote against a simulated device. Nothing is sent over Bluetooth, and the demo keeps its saved device apart from real ones.
 - The upstream GitHub Actions workflows are left out; the site is built and pushed to `gh-pages` by hand.
 
-The Bluetooth and device code is unchanged.
+The Bluetooth and device code is unchanged, apart from the two saved-device settings using a separate name in demo mode.
 
 ## Build
 

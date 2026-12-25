@@ -1,7 +1,8 @@
+import { storageKey } from '@/demo/isDemo';
 import { Pax } from '@/pax';
 import { useLocalStorage } from '@uidotdev/usehooks';
 
-const CURRENT_DEVICE_STORE_NAME = 'currentDevice';
+const CURRENT_DEVICE_STORE_NAME = storageKey('currentDevice');
 
 interface CurrentDeviceHookType {
   currentDevice?: Pax.lib.PaxSerial;

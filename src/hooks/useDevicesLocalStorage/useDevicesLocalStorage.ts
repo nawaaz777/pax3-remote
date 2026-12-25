@@ -1,3 +1,4 @@
+import { storageKey } from '@/demo/isDemo';
 import { Pax } from '@/pax';
 import { useLocalStorage } from '@uidotdev/usehooks';
 import { useCallback, useEffect } from 'react';
@@ -6,7 +7,7 @@ import useCurrentDevice from './useCurrentDevice';
 
 export const useDevicesLocalStorage = () => {
   const [store, saveStore] = useLocalStorage<Pax.lib.PaxSerial[]>(
-    'devicesSerials',
+    storageKey('devicesSerials'),
     [],
   );
   const { currentDevice, saveCurrentDevice } = useCurrentDevice();
