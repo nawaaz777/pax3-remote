@@ -1,0 +1,45 @@
+name: OvenRemote
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+packages:
+  BetterUserDefaults:
+    url: https://github.com/daphtdazz/BetterUserDefaults
+    from: 0.2.0
+targets:
+  OvenRemote:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: WBCore
+        excludes:
+          - LICENSE
+          - NOTICE.md
+    dependencies:
+      - package: BetterUserDefaults
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Oven Remote
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        NSBluetoothAlwaysUsageDescription: Bluetooth is used to find your PAX 3 and to read and set its temperature and settings.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIUserInterfaceStyle: Dark
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.nawaaz777.pax3remote
+        # WBCore's storyboards name this module for their classes.
+        PRODUCT_MODULE_NAME: WebBLE
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO

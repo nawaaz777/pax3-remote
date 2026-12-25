@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated iOS project and build output
+ios/*.xcodeproj
+ios/build
+ios/build.log
+ios/App/Info.plist
