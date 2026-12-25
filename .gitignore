@@ -28,3 +28,4 @@ ios/*.xcodeproj
 ios/build
 ios/build.log
 ios/App/Info.plist
+ios/screenshot.png
