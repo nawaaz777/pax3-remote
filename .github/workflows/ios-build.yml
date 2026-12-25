@@ -22,6 +22,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Use the newest Xcode on the machine
+        run: |
+          newest=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          echo "Using $newest"
+          sudo xcode-select -s "$newest"
+
       - name: Install XcodeGen
         run: brew install xcodegen
 

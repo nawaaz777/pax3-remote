@@ -6,14 +6,24 @@ import UIKit
 // that let WBCore build unchanged.
 
 final class ConsoleSettings {
+    var lastLocation: URL = RemoteViewController.remoteURL
     var lastConsoleHeight: Float = 1.0
     var lastYScrollOffset: Float = 0.0
 }
 
 let BUD = ConsoleSettings()
 
+enum GeneralNotificationType {
+    case info
+    case error
+}
+
 extension NotificationCenter {
-    func postGeneralNotification(_ systemImageName: String, _ text: String) {}
+    func postGeneralNotification(
+        _ systemImageName: String,
+        _ text: String,
+        _ type: GeneralNotificationType = .info
+    ) {}
 }
 
 class WebBLEViewController: UIViewController {
