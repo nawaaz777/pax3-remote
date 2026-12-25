@@ -1,0 +1,66 @@
+import { useDevicesLocalStorage, useIsMobile } from '@/hooks';
+import { Cloudy, Leaf } from 'lucide-react';
+import { useCallback, useState } from 'react';
+
+import { ThemeDropdownButton } from '.';
+import { BatteryIndicator } from './BatteryIndicator';
+import DevicesModal from './DevicesModal';
+import { Jackpot, useIsFourTwentyOClock, useSecretTaps } from './EasterEgg';
+import { Button } from './ui/button';
+
+const Navbar = () => {
+  const isMobile = useIsMobile();
+  const [isDeviceModalOpen, openDevicesModal] = useState(false);
+  const deviceStore = useDevicesLocalStorage();
+  const [isJackpotOpen, openJackpot] = useState(false);
+  const closeJackpot = useCallback(() => openJackpot(false), []);
+  const onLogoTap = useSecretTaps(
+    7,
+    useCallback(() => openJackpot(true), []),
+  );
+  const Logo = useIsFourTwentyOClock() ? Leaf : Cloudy;
+
+  return (
+    <>
+      {isJackpotOpen && <Jackpot onDone={closeJackpot} />}
+      <DevicesModal
+        open={isDeviceModalOpen}
+        onOpenChange={openDevicesModal as () => void}
+      />
+      <div
+        className="mx-auto flex h-16 w-full items-center border-b 
+        border-neutral-300 bg-white px-6 dark:border-neutral-800 dark:bg-black"
+      >
+        <div className="flex items-center gap-3">
+          <Logo
+            size={40}
+            className="touch-manipulation select-none"
+            onClick={onLogoTap}
+          />
+          <h1 className="select-none scroll-m-20 font-extrabold tracking-tight md:text-4xl">
+            PAX 3 Web
+          </h1>
+        </div>
+        <div className="flex-grow bg-white"></div>
+        <div className="flex gap-3">
+          <Button
+            variant={deviceStore.currentDevice ? 'secondary' : 'default'}
+            onClick={openDevicesModal as () => void}
+          >
+            {deviceStore.currentDevice ? (
+              <div className="flex flex-row place-items-center gap-3">
+                <BatteryIndicator />
+                {isMobile ? null : deviceStore.currentDevice.serial}
+              </div>
+            ) : (
+              'Devices'
+            )}
+          </Button>
+          <ThemeDropdownButton />
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Navbar;
