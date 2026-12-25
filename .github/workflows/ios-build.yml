@@ -33,6 +33,7 @@ jobs:
         working-directory: ios
         run: |
           set -o pipefail
+          ls /Applications | grep -i xcode || true
           xcodebuild -version
           xcodebuild \
             -project OvenRemote.xcodeproj \

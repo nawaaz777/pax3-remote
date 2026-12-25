@@ -3,10 +3,6 @@ options:
   deploymentTarget:
     iOS: "16.0"
   createIntermediateGroups: true
-packages:
-  BetterUserDefaults:
-    url: https://github.com/daphtdazz/BetterUserDefaults
-    from: 0.2.0
 targets:
   OvenRemote:
     type: application
@@ -17,8 +13,8 @@ targets:
         excludes:
           - LICENSE
           - NOTICE.md
-    dependencies:
-      - package: BetterUserDefaults
+          # The downloads screen is unused here and needs an extra package.
+          - "Downloads/**"
     info:
       path: App/Info.plist
       properties:
